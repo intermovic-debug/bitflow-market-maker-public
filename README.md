@@ -116,9 +116,30 @@ Continuous knobs on every shaped add:
 
 Safety halts: `broken_market` (peg break or divergence past `DIVERGENCE_HALT_BPS`) and `operational` (stale reference feed). Both freeze the loop and clear on their own when the reading recovers. Existing bins are withdrawn on a halt only when `BREAKER_WITHDRAW_ALL=true`; otherwise they stay deployed. See [docs/RECOVERY.md](./docs/RECOVERY.md).
 
-## Prerequisites
+## Try both pools with the shipped examples
 
-What you need before `npm install`. Facts only; how much to fund is your decision.
+From a fresh clone, open a shell without bot settings in its environment and run:
+
+```sh
+npm ci
+npm run tick -- --pool sbtc --env .env.sbtc.example
+npm run tick -- --pool stx --env .env.stx.example
+```
+
+These commands work in PowerShell as well as Bash. The checked-in examples use
+dry-run mode with the signer left blank. Each command reads a live pool snapshot
+and runs exactly one tick. Look for `mode="dry_run"`, `signer="unset"` and
+a `tick_end` with a `hold` or `rebalance` decision. A rebalance
+prints `dry_run: plan logged, no transactions sent`.
+
+The `--env` flag selects the example directly. Keep `--pool` as well
+so the two profiles write separate files under `data/`, including
+`metrics.sbtc.jsonl` and `metrics.stx.jsonl`. Use the wallet and funding
+prerequisites below when preparing a separate live configuration.
+
+## Prerequisites for live operation
+
+What you need before running live:
 
 1. **Node.js 20 or newer.**
 2. **A dedicated Stacks account.** Create a fresh account in a Stacks wallet (Leather, Xverse or similar) and use it only for this bot. Never point the bot at a wallet that holds anything else. Its `SP...` address is `SIGNER_ADDRESS`.
