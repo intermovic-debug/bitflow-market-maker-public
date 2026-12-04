@@ -1,9 +1,9 @@
-name: CI
+name: Verify dry-run documentation
 
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [qa/check-first-tick-docs]
 
 permissions:
   contents: read
